@@ -104,6 +104,9 @@ The React, TypeScript and Vite starter in your team's copy of this repository pr
 
 ## Facilitator rehearsal notes
 
+See the [rehearsal log](rehearsal.md) for per-card review and browser results.
+
+- `toBeVisible` doesn't prove a marker isn't covered by another one. Look at the screenshot, or use a trial click as in the marker checkpoint's QA test.
 - Install dependencies and Chromium before the clock starts. Install dependencies in each new worktree: its `node_modules` directory is not shared with the main checkout.
 - For 002, keep the position and clock checks in component tests until the control is mounted. Run `npm run build` at handoff as well as `npm test`; the test runner does not type-check the code.
 - If trying QA, run `npm run test:e2e -- e2e/santa-marker.spec.ts` in the marker worktree before and after implementation. The starter's `npm test` command does not run Playwright.
