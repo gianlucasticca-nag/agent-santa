@@ -12,7 +12,7 @@ A guide for facilitators and participants for Parts 3–6 of the 45-minute works
 | 13–21 | 4 | One requirement, one session | [001](requirements/001-santa-route.md) |
 | 21–24 | 5 | Add a role for the tracking work | [role cards](roles/) |
 | 24–39 | 6 | Track Santa live: route playback and moving marker in parallel (24–33), then integrate and verify (33–39) | [002](requirements/002-route-playback.md), [003](requirements/003-santa-marker.md), [integrate](requirements/integrate-002-003.md) |
-| 39–43 | 6 · bonus | Add the ISS close-pass alert if tracking is accepted | [004](requirements/004-iss-close-pass.md) |
+| 39–43 | 6 · optional | If tracking is accepted, pick **one** extension: the live Santa feed, or the ISS close-pass alert. Show both only if time allows. | [live feed](requirements/optional-live-feed.md), [004](requirements/004-iss-close-pass.md) |
 | 43–45 | — | Demo and debrief | — |
 
 ## The loop
@@ -36,7 +36,7 @@ Use the starter prompt for the first stages, then invoke `/review` and request t
 ```markdown
 ## 001 — Show Santa's route
 - Card: tutorial/requirements/001-santa-route.md
-- Check: <steps you ran, e.g. npm test; compared list and map with route.ts>
+- Check: <steps you ran, e.g. npm test; compared list and map with the source line; tried ?route=offline>
 - Evidence: <test result, screenshot or notes>
 - Accepted by: <names>, <date>
 ```
@@ -44,7 +44,8 @@ Use the starter prompt for the first stages, then invoke `/review` and request t
 ## Rules of the game
 
 - Change only the files the card lists. Shared contracts and fixtures stay unchanged.
-- Use fixture time from the demo clock. Never use the computer's clock or live data.
+- Use the demo clock, never the computer's clock. Route data comes only through the provided `useRoute()`: Google's 2019 snapshot, or the offline fallback. Live data is only for the opt-in mode of the optional live-feed card.
+- Tests never use the network: use the offline route in unit tests and `e2e/google-route.ts` in browser tests.
 - Accept only with evidence. The agent's summary is not evidence.
 - Behind schedule? Start the next part from its checkpoint branch. Finishing the loop matters more than finishing every feature.
 
@@ -62,9 +63,16 @@ Use the starter prompt for the first stages, then invoke `/review` and request t
 
 Put the selected profile, instructions, or design note on the team's shared starting branch so both worktrees can see them. If QA provides a failing test, keep it with the session that owns that feature rather than breaking both worktrees' starting checks.
 
-**Part 6: track Santa live.** Start two sessions with **New worktree** from that shared branch. Session A takes 002 (playback); Session B takes 003 (the map marker). Use the chosen role in the relevant session or at the integration handoff. At minute 33, bring both branches into one checkout, connect the clock to the map, and follow the integration check. Try ISS card 004 only if tracking is accepted by minute 39.
+**Part 6: track Santa live.** Start two sessions with **New worktree** from that shared branch. Session A takes 002 (playback); Session B takes 003 (the map marker). Use the chosen role in the relevant session or at the integration handoff. At minute 33, bring both branches into one checkout, connect the clock to the map, and follow the integration check.
 
-**Demo and debrief.** Show the moving marker and, if completed, the close-pass alert. Name one piece of evidence and one decision your team made, including what the chosen role changed.
+**Optional extensions (39–43).** Only if tracking is accepted by minute 39. The facilitator picks one for the room:
+
+1. [Live Santa feed](requirements/optional-live-feed.md): an opt-in adapter for the public n8n feed showing Santa's live position and progress. The 001 route stays the default and fallback. The feed has no full route list, so the route and the ISS demo stay as they are. It has no checkpoint and depends on the date and the venue network.
+2. [ISS close pass (004)](requirements/004-iss-close-pass.md): fully offline and deterministic, with the `checkpoint/part-6-iss-bonus` solution.
+
+Choose the ISS card if the network is uncertain or the date is before 24 December (the live feed is then static at the North Pole). Show both only in a longer session, or demo the second from its card or checkpoint during the debrief.
+
+**Demo and debrief.** Show the moving marker and, if completed, the extension you chose. Name one piece of evidence and one decision your team made, including what the chosen role changed.
 
 ## Fallback checkpoints
 
@@ -84,8 +92,8 @@ The starter provides branches teams can switch to when they fall behind:
 | `checkpoint/after-part-4` | 001 accepted | Part 4 isn't done by minute 21. |
 | `checkpoint/part-6-playback` | 001 + 002 | Session A is stuck at minute 33. |
 | `checkpoint/part-6-marker` | 001 + 003 | Session B is stuck at minute 33. |
-| `checkpoint/part-6-tracking` | 001–003 integrated | Tracking isn't accepted by minute 39. Verify this checkpoint and skip the bonus. |
-| `checkpoint/part-6-iss-bonus` | 001–004 | Facilitator wants to show the bonus at minute 43. |
+| `checkpoint/part-6-tracking` | 001–003 integrated | Tracking isn't accepted by minute 39. Verify this checkpoint and skip the optional extensions. |
+| `checkpoint/part-6-iss-bonus` | 001–004 | Facilitator wants to show the ISS extension at minute 43. The live-feed card has no checkpoint. |
 
 Use a checkpoint in a separate checkout if needed to preserve unfinished edits. Reapply the team's role setup if it isn't on the checkpoint.
 
@@ -95,10 +103,15 @@ The React, TypeScript and Vite starter in your team's copy of this repository pr
 
 - `npm ci`, `npm run dev`, `npm test` and `npm run build`. Before the workshop, run `npx playwright install chromium` and `npm run test:e2e`. Rehearse the separate `webapp-testing` skill and its browser tooling in the Copilot App.
 - `src/map/WorldMap.tsx`: a bundled world map, no API keys, that draws markers from a `markers` list and distinguishes marker kinds.
-- `src/data/route.ts`: `route`, an ordered list of fictional stops with names, coordinates and arrival times.
+- `src/data/use-route.ts`: `useRoute()` loads Santa's route from [Google Santa Tracker's route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b) through the tested adapter in `src/data/google-route.ts`.
+  - The data is a static **2019 snapshot**, not live. The adapter reads only `id`, `city`, `arrival` (UTC milliseconds, so dates in December 2019) and `location.lat`/`lng`.
+  - It keeps a 12-stop sample of the 419 stops (420 minus the return to Santa's Village).
+  - On a network, HTTP or data error, or after a 5-second timeout, it returns the fallback. `?route=offline` skips the network.
+  - The file is undocumented, its usage terms aren't published, and it may change, so it is fetched at runtime and never stored in the repository.
+- `src/data/route.ts`: `route`, the fictional offline fallback route, also used by tests. `src/data/google-route.sample.ts` wraps it in Google's response shape, and `e2e/google-route.ts` serves it (or simulates an outage) in browser tests.
 - `src/contracts/position.ts`: `SantaPosition` (`stopId`, `name`, `lat`, `lon`, `at`).
 - `src/data/sample-position.ts`: `samplePosition`.
-- `src/data/iss.ts`: `issTrack` and `issScenarios` (`closePass` within 1,000 km of Santa's stop at that time, and `clear` farther away).
+- `src/data/iss.ts`: `issDemoFor(stops)`, a **fictional** ISS track built around the loaded route. `closePass` (second stop) is about 890 km from Santa and `clear` (third stop) is far away. It isn't a real ISS pass.
 - `src/geo/distance.ts`: `groundDistanceKm(a, b)`.
 - An empty `FEATURES.md` and short `.github/copilot-instructions.md` with the test commands. The checkpoint branches are fetched separately.
 
@@ -111,4 +124,5 @@ See the [rehearsal log](rehearsal.md) for per-card review and browser results.
 - For 002, keep the position and clock checks in component tests until the control is mounted. Run `npm run build` at handoff as well as `npm test`; the test runner does not type-check the code.
 - If trying QA, run `npm run test:e2e -- e2e/santa-marker.spec.ts` in the marker worktree before and after implementation. The starter's `npm test` command does not run Playwright.
 - At integration, compare against the pre-split commit as well as reviewing edits in the current session. Each branch can look correct in isolation while the wiring is still missing.
-- The bonus fixture is reachable with **Next stop**: the alert shows at Oslo and clears at Cairo. Leave it optional; do not trade away time for the integrated browser check.
+- Check the venue network reaches `firebasestorage.googleapis.com` before the event. If it doesn't, the app falls back after up to 5 seconds; facilitators can share `?route=offline` to skip the wait.
+- The ISS demo is reachable with **Next stop**: the alert shows at the first stop after the start (about 890 km) and clears at the next. Leave it optional; do not trade away time for the integrated browser check.
