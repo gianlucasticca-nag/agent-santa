@@ -10,6 +10,7 @@ As a visitor, I want to step through Christmas Eve and see where Santa is at eac
 
 - `001` is accepted and committed (or start from `checkpoint/after-part-4`).
 - Shared contract: `src/contracts/position.ts` defines `SantaPosition` (`stopId`, `name`, `lat`, `lon`, `at`). Session B uses the same type. **Don't change it.**
+- Playback works on whatever stops it's given. At integration they come from `useRoute()`: the Google 2019 sample or the offline route. In tests, use `route` from `src/data/route.ts` or your own stops.
 
 **You may change:** `src/features/playback/**` (new), including tests.
 **Don't change:** `src/App.tsx`, `src/features/santa-marker/**`, `src/data/**`, `src/contracts/**`, `src/map/**`. Session B owns `App.tsx`; integration connects both.

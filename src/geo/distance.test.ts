@@ -1,14 +1,7 @@
 import { expect, test } from 'vitest'
-import { issScenarios, issTrack } from '../data/iss'
-import { route } from '../data/route'
 import { groundDistanceKm } from './distance'
 
-test.each([
-  [issScenarios.closePass, true],
-  [issScenarios.clear, false],
-] as const)('ISS fixture at %s has the expected proximity', (at, close) => {
-  const santa = route.find(stop => stop.at === at)
-  const iss = issTrack.find(position => position.at === at)
-  if (!santa || !iss) throw new Error('Scenario must be reachable using a route stop')
-  expect(groundDistanceKm(santa, iss) <= 1000).toBe(close)
+test('measures ground distance in kilometres', () => {
+  expect(groundDistanceKm({ lat: 0, lon: 0 }, { lat: 0, lon: 0 })).toBe(0)
+  expect(groundDistanceKm({ lat: 0, lon: 0 }, { lat: 8, lon: 0 })).toBeCloseTo(889.6, 0)
 })

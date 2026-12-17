@@ -1,4 +1,5 @@
 import type { SantaPosition } from '../../contracts/position'
+import { GOOGLE_ROUTE_URL, type LoadedRoute } from '../../data/google-route'
 import type { MapMarker } from '../../map/WorldMap'
 
 function stopLabel(index: number, length: number) {
@@ -16,9 +17,24 @@ export function routeMarkers(stops: readonly SantaPosition[]): MapMarker[] {
   }))
 }
 
-const utcTime = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
-})
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const pad = (value: number) => String(value).padStart(2, '0')
+
+// The route crosses midnight UTC, so the day is part of the arrival.
+export function utcArrival(at: number) {
+  const date = new Date(at)
+  return `${date.getUTCDate()} ${months[date.getUTCMonth()]} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`
+}
+
+export function RouteSource({ loaded }: { loaded: LoadedRoute }) {
+  if (loaded.source === 'offline-fixture') return <p>Route: offline demo fixture (Google route unavailable).</p>
+  return (
+    <p>
+      Route: <a href={GOOGLE_ROUTE_URL}>Google Santa Tracker</a>, 2019 snapshot
+      ({loaded.stops.length} of {loaded.totalStops} stops). Not live.
+    </p>
+  )
+}
 
 export function RouteOverview({ stops }: { stops: readonly SantaPosition[] }) {
   return (
@@ -28,7 +44,7 @@ export function RouteOverview({ stops }: { stops: readonly SantaPosition[] }) {
         {stops.map((stop, index) => (
           <li key={stop.stopId}>
             <strong>{stopLabel(index, stops.length)}:</strong> {stop.name}{' '}
-            <time dateTime={new Date(stop.at).toISOString()}>{utcTime.format(stop.at)}</time>
+            <time dateTime={new Date(stop.at).toISOString()}>{utcArrival(stop.at)}</time>
           </li>
         ))}
       </ul>
