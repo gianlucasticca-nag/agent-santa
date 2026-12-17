@@ -20,7 +20,7 @@ As a visitor, I want to see Santa on the map with the name of his current stop, 
 1. With `samplePosition`, the map shows one Santa marker at that position and a label with the stop name.
 2. When the component gets a different position, the same marker moves and the label changes. There is never more than one Santa marker.
 3. The marker has an accessible name: **Santa at <stop name>**.
-4. The route list and markers from `001` still work as described in `FEATURES.md`. The route marker under Santa stays visible.
+4. The route list and markers from `001` still work as described in `FEATURES.md`. If Santa is on a route stop, that stop's marker stays visible. `samplePosition` is a stop on the offline route, which the browser tests serve as their synthetic Google response.
 5. A component test covers criteria 1–3, and `npm test` passes.
 
 ## Check
