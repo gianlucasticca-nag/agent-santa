@@ -25,5 +25,5 @@
 
 - Card: [Integrate 002 + 003](tutorial/requirements/integrate-002-003.md)
 - Check: `npm test`, `npm run build`, `npm run test:e2e`, senior review, `webapp-testing` browser check.
-- Evidence: the browser check stepped Next stop from Rovaniemi to Cape Town; the Santa ring and label moved each time without a reload, the start, stop and end markers stayed visible beneath it, and the button was disabled at Cape Town.
+- Evidence: on the real Google 2019 sample, the browser check stepped Next stop from Santa's Village to Hilo (11 clicks); the Santa ring and label moved each time without a reload, the route markers stayed visible beneath it, and the button was disabled at Hilo. The same check passed with `?route=offline` (Rovaniemi to Cape Town).
 - Accepted by: rehearsal team, 2026-12-17
