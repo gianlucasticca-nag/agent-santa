@@ -1,5 +1,6 @@
 import type { SantaPosition } from '../contracts/position'
 
+// Fictional offline route: the fallback when Google's route can't be loaded, and the test fixture.
 // All fixture times are UTC milliseconds since the Unix epoch.
 export const route: readonly SantaPosition[] = [
   { stopId: 'rovaniemi', name: 'Rovaniemi', lat: 66.5, lon: 25.7, at: Date.UTC(2026, 11, 24, 18) },

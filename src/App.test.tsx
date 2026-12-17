@@ -1,14 +1,18 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App'
+import { sampleGoogleResponse } from './data/google-route.sample'
 
-test('raises the close-pass alert at Oslo and clears it at Cairo', () => {
+afterEach(() => vi.unstubAllGlobals())
+
+test('raises the fictional close-pass alert at the second stop and clears it at the third', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json(sampleGoogleResponse)))
   render(<App />)
+  const next = await screen.findByRole('button', { name: 'Next stop' })
   const status = screen.getByRole('status')
-  const next = screen.getByRole('button', { name: 'Next stop' })
   expect(status.textContent).toBe('')
   fireEvent.click(next)
-  expect(status.textContent).toBe('Close pass: ISS is 993 km from Santa')
+  expect(status.textContent).toBe('Close pass (fictional ISS demo): ISS is 890 km from Santa')
   fireEvent.click(next)
   expect(status.textContent).toBe('')
 })
