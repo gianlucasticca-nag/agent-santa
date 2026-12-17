@@ -12,7 +12,7 @@ A guide for facilitators and participants for Parts 3–6 of the 45-minute works
 | 13–21 | 4 | One requirement, one session | [001](requirements/001-santa-route.md) |
 | 21–24 | 5 | Add a role for the tracking work | [role cards](roles/) |
 | 24–39 | 6 | Track Santa live: route playback and moving marker in parallel (24–33), then integrate and verify (33–39) | [002](requirements/002-route-playback.md), [003](requirements/003-santa-marker.md), [integrate](requirements/integrate-002-003.md) |
-| 39–43 | 6 · optional | If tracking is accepted, pick **one** extension: the live Santa feed, or the ISS close-pass alert. Show both only if time allows. | [live feed](requirements/optional-live-feed.md), [004](requirements/004-iss-close-pass.md) |
+| 39–43 | 6 · optional | If tracking is accepted, pick **one** extension: the live Santa feed, or the ISS close-pass alert (fictional demo). Show both only if time allows. | [live feed](requirements/optional-live-feed.md), [004](requirements/004-iss-close-pass.md) |
 | 43–45 | — | Demo and debrief | — |
 
 ## The loop
@@ -68,7 +68,7 @@ Put the selected profile, instructions, or design note on the team's shared star
 **Optional extensions (39–43).** Only if tracking is accepted by minute 39. The facilitator picks one for the room:
 
 1. [Live Santa feed](requirements/optional-live-feed.md): an opt-in adapter for the public n8n feed showing Santa's live position and progress. The 001 route stays the default and fallback. The feed has no full route list, so the route and the ISS demo stay as they are. It has no checkpoint and depends on the date and the venue network.
-2. [ISS close pass (004)](requirements/004-iss-close-pass.md): fully offline and deterministic, with the `checkpoint/part-6-iss-bonus` solution.
+2. [ISS close pass (004)](requirements/004-iss-close-pass.md): fully offline and deterministic, with the `checkpoint/part-6-iss-bonus` solution. The close pass is staged by a **fictional** ISS track. Real ISS data at the 2019 arrival times comes no closer than 1,101.6 km (Hobart), so the card's optional real-data check reports the nearest approach instead of an alert.
 
 Choose the ISS card if the network is uncertain or the date is before 24 December (the live feed is then static at the North Pole). Show both only in a longer session, or demo the second from its card or checkpoint during the debrief.
 
