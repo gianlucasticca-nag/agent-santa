@@ -14,7 +14,7 @@ export function usePlayback(stops: readonly SantaPosition[]) {
   const stop = stops[index]
   if (!stop) throw new Error('Playback requires a fixed, non-empty route')
   return {
-    position: positionAt(stops, stop.at),
+    position: stop,
     at: stop.at,
     atEnd: index === stops.length - 1,
     next: () => setIndex(current => Math.min(current + 1, stops.length - 1)),

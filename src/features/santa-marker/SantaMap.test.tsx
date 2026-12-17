@@ -15,3 +15,9 @@ test('moves the existing marker and updates its visible and accessible names', (
   expect(marker.getAttribute('transform')).not.toBe(firstPosition)
   expect(screen.getByText('Santa: Cairo')).toBeTruthy()
 })
+
+test('places Santa exactly on the route stop he is visiting', () => {
+  render(<SantaMap markers={[{ ...route[1], id: 'oslo', kind: 'stop', label: '1: Oslo' }]} position={route[1]} />)
+  expect(screen.getByRole('img', { name: 'Santa at Oslo' }).getAttribute('transform'))
+    .toBe(screen.getByRole('img', { name: '1: Oslo' }).getAttribute('transform'))
+})

@@ -30,8 +30,11 @@ export function WorldMap({ markers }: { markers: readonly MapMarker[] }) {
           <g key={marker.id} transform={`translate(${x} ${y})`} role="img" aria-label={marker.label}>
             {marker.kind === 'end' || marker.kind === 'iss'
               ? <rect x="-7" y="-7" width="14" height="14" fill={fills[marker.kind]} stroke="white" transform={marker.kind === 'iss' ? 'rotate(45)' : undefined} />
-              : <circle r={marker.kind === 'stop' ? 5 : 8} fill={fills[marker.kind]} stroke="white" />}
-            {marker.text && <text x="12" y="5" fontSize="18" fontWeight="bold" fill="#172c35" stroke="white" strokeWidth="4" paintOrder="stroke">{marker.text}</text>}
+              : marker.kind === 'santa'
+                // A ring, so the route marker at the same position stays visible underneath.
+                ? <circle r="12" fill="none" stroke={fills.santa} strokeWidth="4" />
+                : <circle r={marker.kind === 'stop' ? 5 : 8} fill={fills[marker.kind]} stroke="white" />}
+            {marker.text && <text x="16" y="5" fontSize="18" fontWeight="bold" fill="#172c35" stroke="white" strokeWidth="4" paintOrder="stroke">{marker.text}</text>}
           </g>
         )
       })}
