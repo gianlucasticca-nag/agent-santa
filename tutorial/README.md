@@ -101,3 +101,11 @@ The React, TypeScript and Vite starter in your team's copy of this repository pr
 - `src/data/iss.ts`: `issTrack` and `issScenarios` (`closePass` within 1,000 km of Santa's stop at that time, and `clear` farther away).
 - `src/geo/distance.ts`: `groundDistanceKm(a, b)`.
 - An empty `FEATURES.md` and short `.github/copilot-instructions.md` with the test commands. The checkpoint branches are fetched separately.
+
+## Facilitator rehearsal notes
+
+- Install dependencies and Chromium before the clock starts. Install dependencies in each new worktree: its `node_modules` directory is not shared with the main checkout.
+- For 002, keep the position and clock checks in component tests until the control is mounted. Run `npm run build` at handoff as well as `npm test`; the test runner does not type-check the code.
+- If trying QA, run `npm run test:e2e -- e2e/santa-marker.spec.ts` in the marker worktree before and after implementation. The starter's `npm test` command does not run Playwright.
+- At integration, compare against the pre-split commit as well as reviewing edits in the current session. Each branch can look correct in isolation while the wiring is still missing.
+- The bonus fixture is reachable with **Next stop**: the alert shows at Oslo and clears at Cairo. Leave it optional; do not trade away time for the integrated browser check.
