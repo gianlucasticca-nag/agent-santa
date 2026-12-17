@@ -23,6 +23,7 @@ As a visitor, I want to see where Santa starts, where he ends, and the stops in 
 
 - [Google's route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b) is a static **2019 snapshot**, not live. It's referenced by Google's [Santa Tracker fallback code](https://github.com/google/santa-tracker-web/blob/main/static/scenes/routedev/README.md).
 - The adapter reads only `id`, `city`, `arrival` and `location.lat`/`lng`. `arrival` is UTC milliseconds since the epoch, so times are from 24–25 December **2019**. The route crosses midnight UTC, so show the date as well as the time. The return to Santa's Village is dropped so the end marker doesn't sit on the start.
+- Google's tracker discovers this file through `https://santa-api.appspot.com/info?client=web&language=en&fingerprint=&routeOffset=0&streamOffset=0`. On 2026-12-17 that response had `status`, `now`, `takeoff` (2026-12-24 10:00 UTC), `duration`, a `location` string and a `route` array with a Firebase URL for the route file. That URL returned the same 420 destinations and 2019 times. `location` matched the caller's network location (Zurich), not Santa's. The starter uses the fixed route URL instead of this discovery step, to keep one undocumented dependency rather than two.
 - The file is undocumented and its usage terms aren't published. It may change or disappear, so it is fetched at runtime and never copied into the repository. The fallback keeps the workshop running.
 
 ## Acceptance criteria
