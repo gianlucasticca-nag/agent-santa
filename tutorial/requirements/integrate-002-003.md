@@ -17,7 +17,7 @@ As a visitor, I want Santa's marker to move along his route as the demo clock ad
 ## Steps
 
 1. In the team's integration checkout, merge Session A's branch, then Session B's branch. Resolve any conflicts.
-2. In `App.tsx`, replace `samplePosition` with the position from the demo clock, and show the **Next stop** control.
+2. In `App.tsx`, replace `samplePosition` with the position from the demo clock, and show the **Next stop** control. Start playback only once `useRoute()` has loaded, so it uses the loaded stops.
 3. Run `npm test`.
 4. Inspect the combined diff against the pre-integration base, run `/review` on the current session changes, then use `webapp-testing` to launch the app and run the browser check below.
 
@@ -26,7 +26,7 @@ As a visitor, I want Santa's marker to move along his route as the demo clock ad
 1. On load, Santa is at the start stop, with its name in the label.
 2. Click **Next stop**: the marker moves to the next stop and the label changes, without a reload.
 3. Keep clicking: at the end stop, **Next stop** is disabled.
-4. The `001` route list and markers are unchanged.
+4. The `001` route list, source line and markers are unchanged. The same check works with `?route=offline`.
 5. `npm test` passes.
 
 ## Accept
