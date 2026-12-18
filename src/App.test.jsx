@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import App from './App.jsx'
 
 const stop = (id, name, hour) => ({
@@ -52,6 +52,18 @@ describe('App', () => {
     expect(container.querySelectorAll('.marker')).toHaveLength(3)
     expect(container.querySelectorAll('.marker-start')).toHaveLength(1)
     expect(container.querySelectorAll('.marker-end')).toHaveLength(1)
+  })
+
+  it('moves Santa along the route with the Next stop control', async () => {
+    const stops = [stop(1, 'Oslo', 9), stop(2, 'Lima', 11), stop(3, 'Fiji', 13)]
+    render(<App loadRoute={stubRoute({ source: 'offline', stops, total: 3 })} />)
+    const next = await screen.findByRole('button', { name: 'Next stop' })
+    expect(screen.getByRole('button', { name: 'Santa at Oslo' })).toBeTruthy()
+    fireEvent.click(next)
+    expect(screen.getByRole('button', { name: 'Santa at Lima' })).toBeTruthy()
+    fireEvent.click(next)
+    expect(screen.getByRole('button', { name: 'Santa at Fiji' })).toBeTruthy()
+    expect(next.disabled).toBe(true)
   })
 
   it('shows the offline source line', async () => {

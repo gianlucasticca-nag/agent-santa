@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import SantaMap from './SantaMap.jsx'
+import NextStopButton from './NextStopButton.jsx'
+import { usePlayback } from './usePlayback.js'
 import {
   GOOGLE_SOURCE_URL,
   formatArrival,
@@ -38,15 +40,17 @@ export default function App({ loadRoute = defaultLoadRoute }) {
   }, [loadRoute])
 
   const stops = route?.stops ?? NO_STOPS
+  const playback = usePlayback(stops)
 
   return (
     <main>
       <h1>Where's Santa?</h1>
-      <SantaMap stops={stops} />
+      <SantaMap stops={stops} santa={playback.position} />
       {route === null ? (
         <p role="status">Loading Santa's route…</p>
       ) : (
         <>
+          <NextStopButton playback={playback} />
           <SourceLine route={route} />
           <h2>Santa's route</h2>
           <ol className="route" aria-label="Santa's route">
