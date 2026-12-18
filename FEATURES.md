@@ -1,6 +1,18 @@
 # Accepted features
 
-No cards accepted yet. Record evidence here after human review.
+## Accepted
+
+Accepted by the team (@gianlucasticca-nag) on 2026-12-18 on the basis of the evidence below. Checks were run on branch `gianlucasticca-nag-santa-route-scaffold`.
+
+| Card | Evidence |
+| --- | --- |
+| 000 Where's Santa? app | `npm test` and `npm run build` pass; dev server on `127.0.0.1:5173` serves title and `h1` "Where's Santa?". |
+| 001 Santa's route | Manual browser check with the Google route ("12 of 419 stops", start/end/numbered markers, list) and with `?route=offline` (offline source line, 6 stops). Fallback covered by unit tests (network error, HTTP error, invalid data, timeout). No automated browser test yet. |
+| 002 Route playback | Unit and component tests: stop at arrival, most recent stop between arrivals, start before / end after, no dependency on the computer's clock, **Next stop** disabled at the end. |
+| 003 Santa on the map | Component tests for one marker, label, accessible name `Santa at <stop name>`, moving marker. Manual browser check: ring around stop 1 doesn't cover it. |
+| Integration 002 + 003 | Manual browser check with `?route=offline`: Santa starts at the start stop, **Next stop** moves marker and label, disabled at the end (Sydney). Not checked manually with the Google route. |
+
+Latest test run: 4 files, 30 tests passed; `npm run build` succeeded.
 
 ## Shared decisions
 
